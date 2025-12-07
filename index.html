@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Dönüştürücü</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Video <span class="highlight">Dönüştürücü</span></h1>
+            <p>Video bağlantısı veya dosyası ile saniyeler içinde sesi ayırın.</p>
+        </header>
+
+        <main>
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('url')">Link ile</button>
+                <button class="tab-btn" onclick="switchTab('file')">Dosya Yükle</button>
+            </div>
+
+            <!-- Format Selection -->
+            <div class="format-selection">
+                <div class="select-group">
+                    <label for="format-select">Format:</label>
+                    <select id="format-select" onchange="toggleQualityGroup()">
+                        <option value="mp3" selected>MP3</option>
+                        <option value="wav">WAV</option>
+                        <option value="m4a">M4A</option>
+                        <option value="flac">FLAC</option>
+                        <option value="mp4">MP4 Video</option>
+                    </select>
+                </div>
+
+                <div class="select-group hidden" id="quality-group">
+                    <label for="quality-select">Kalite:</label>
+                    <select id="quality-select">
+                        <option value="best" selected>En İyi</option>
+                        <option value="1080p">1080p</option>
+                        <option value="720p">720p</option>
+                        <option value="480p">480p</option>
+                        <option value="360p">360p</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- URL Section -->
+            <div id="url-section" class="input-section active">
+                <div class="input-group">
+                    <input type="text" id="video-url" placeholder="YouTube, Instagram, TikTok linkini yapıştırın...">
+                </div>
+                <button class="action-btn" onclick="convertUrl()">
+                    <span>MP3'e Çevir</span>
+                    <div class="loader"></div>
+                </button>
+            </div>
+
+            <!-- File Section -->
+            <div id="file-section" class="input-section">
+                <div class="file-drop-area" id="drop-area">
+                    <span class="file-msg">Dosyayı sürükleyin veya tıklayın</span>
+                    <input type="file" id="video-file" accept="video/*">
+                </div>
+                <div id="file-name-display"></div>
+                <button class="action-btn" onclick="convertFile()">
+                    <span>MP3'e Çevir</span>
+                    <div class="loader"></div>
+                </button>
+            </div>
+
+            <!-- Result Section -->
+            <div id="result-section" class="hidden">
+                <p class="success-msg">Dönüştürme Tamamlandı!</p>
+                <a href="#" id="download-btn" class="download-link" download>
+                    MP3 İndir
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                </a>
+                <button class="reset-btn" onclick="resetApp()">Yeni İşlem</button>
+            </div>
+
+            <div id="error-message" class="hidden"></div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 VideoDönüştürücü. Minimal & Fast.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
